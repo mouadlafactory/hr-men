@@ -1,4 +1,4 @@
-import pkg from 'pg';
+import pkg from "pg";
 import dotenv from "dotenv";
 
 const { Pool } = pkg;
@@ -6,9 +6,13 @@ dotenv.config();
 
 // PostgreSQL connection pool
 export const pool = new Pool({
-  connectionString: process.env.POSTGRES_URI,
+  user: process.env.DB_USER,
+  host: process.env.DB_HOST,
+  database: process.env.DB_NAME,
+  password: process.env.DB_PASSWORD,
+  port: process.env.DB_PORT || 5432,
   ssl: {
-    rejectUnauthorized: false, // Required for Railway/Heroku-like PG
+    rejectUnauthorized: false,
   },
 });
 
@@ -17,7 +21,7 @@ export const connectDB = async () => {
     // Test the connection
     const client = await pool.connect();
     console.log("Connected to PostgreSQL database");
-    
+
     // Create users table if it doesn't exist
     await client.query(`
       CREATE TABLE IF NOT EXISTS users (
@@ -29,12 +33,15 @@ export const connectDB = async () => {
         position VARCHAR(100) NOT NULL,
         experience VARCHAR(50) NOT NULL,
         current_company VARCHAR(255),
+        expected_salary VARCHAR(100),
+        skills TEXT,
+        availability VARCHAR(50),
         motivation TEXT,
         created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
         updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
       )
     `);
-    
+
     console.log("Users table created or already exists");
     client.release();
   } catch (error) {
