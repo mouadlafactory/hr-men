@@ -7,6 +7,9 @@ dotenv.config();
 // PostgreSQL connection pool
 export const pool = new Pool({
   connectionString: process.env.POSTGRES_URI,
+  ssl: {
+    rejectUnauthorized: false, // Required for Railway/Heroku-like PG
+  },
 });
 
 export const connectDB = async () => {
