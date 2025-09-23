@@ -1,378 +1,583 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Join Our Team - Recruitment Portal</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <style type="text/tailwindcss">
-        :root {
-            --background: 0 0% 100%;
-            --foreground: 222.2 84% 4.9%;
-            --card: 0 0% 100%;
-            --card-foreground: 222.2 84% 4.9%;
-            --popover: 0 0% 100%;
-            --popover-foreground: 222.2 84% 4.9%;
-            --primary: 222.2 47.4% 11.2%;
-            --primary-foreground: 210 40% 98%;
-            --secondary: 210 40% 96%;
-            --secondary-foreground: 222.2 84% 4.9%;
-            --muted: 210 40% 96%;
-            --muted-foreground: 215.4 16.3% 46.9%;
-            --accent: 210 40% 96%;
-            --accent-foreground: 222.2 84% 4.9%;
-            --destructive: 0 84.2% 60.2%;
-            --destructive-foreground: 210 40% 98%;
-            --border: 214.3 31.8% 91.4%;
-            --input: 214.3 31.8% 91.4%;
-            --ring: 222.2 84% 4.9%;
-            --radius: 0.5rem;
-        }
-        
-        body {
-            background-color: hsl(var(--background));
-            color: hsl(var(--foreground));
-        }
-        
-        .gradient-bg {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-        }
+      :root {
+        --background: 0 0% 100%;
+        --foreground: 222.2 84% 4.9%;
+        --card: 0 0% 100%;
+        --card-foreground: 222.2 84% 4.9%;
+        --popover: 0 0% 100%;
+        --popover-foreground: 222.2 84% 4.9%;
+        --primary: 222.2 47.4% 11.2%;
+        --primary-foreground: 210 40% 98%;
+        --secondary: 210 40% 96%;
+        --secondary-foreground: 222.2 84% 4.9%;
+        --muted: 210 40% 96%;
+        --muted-foreground: 215.4 16.3% 46.9%;
+        --accent: 210 40% 96%;
+        --accent-foreground: 222.2 84% 4.9%;
+        --destructive: 0 84.2% 60.2%;
+        --destructive-foreground: 210 40% 98%;
+        --border: 214.3 31.8% 91.4%;
+        --input: 214.3 31.8% 91.4%;
+        --ring: 222.2 84% 4.9%;
+        --radius: 0.5rem;
+      }
+
+      body {
+        background-color: hsl(var(--background));
+        color: hsl(var(--foreground));
+      }
+
+      .gradient-bg {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      }
     </style>
-</head>
-<body class="min-h-screen bg-background font-sans antialiased">
+  </head>
+  <body class="min-h-screen bg-background font-sans antialiased">
     <!-- Navigation -->
-    <header class="sticky top-0 z-50 w-full border-b border-stone-200/40 bg-white/80 backdrop-blur supports-[backdrop-filter]:bg-white/60">
-        <div class="max-w-7xl mx-auto flex h-14 items-center px-4 sm:px-6 lg:px-8">
-            <div class="mr-4 flex">
-                <a class="mr-6 flex items-center space-x-2" href="/">
-                    <div class="h-6 w-6 bg-black rounded-sm"></div>
-                    <span class="font-bold text-lg">RecruiteR</span>
-                </a>
-            </div>
-            <div class="flex flex-1 items-center sm:justify-end md:justify-between">
-                <nav class="hidden md:flex items-center space-x-6 text-sm font-medium">
-                    <a class="transition-colors hover:text-stone-900 text-stone-600" href="#">Positions</a>
-                    <a class="transition-colors hover:text-stone-900 text-stone-600" href="#">Company</a>
-                    <a class="transition-colors hover:text-stone-900 text-stone-600" href="#">Resources</a>
-                </nav>
-                <div class="hidden md:flex items-center space-x-3">
-                    <button id="applyNowBtn" class="inline-flex items-center justify-center rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-stone-950 disabled:pointer-events-none disabled:opacity-50 bg-black text-white shadow hover:bg-black/90 h-9 px-4 py-2">
-                        <span class="hidden sm:inline">Apply now</span>
-                        <span class="sm:hidden">Apply</span>
-                    </button>
-                    <button id="mobileMenuBtn" class="md:hidden inline-flex items-center justify-center rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-stone-950 disabled:pointer-events-none disabled:opacity-50 border border-stone-200 bg-white shadow-sm hover:bg-stone-50 hover:text-stone-900 h-9 w-9">
-                        <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
-                        </svg>
-                    </button>
-                </div>
-            </div>
+    <header
+      class="sticky top-0 z-50 w-full border-b border-stone-200/40 bg-white/80 backdrop-blur supports-[backdrop-filter]:bg-white/60"
+    >
+      <div
+        class="max-w-7xl mx-auto flex h-14 items-center justify-between px-4 sm:px-6 lg:px-8"
+      >
+        <div class="flex">
+          <a class="flex items-center space-x-2" href="/">
+            <div class="h-6 w-6 bg-black rounded-sm"></div>
+            <span class="font-bold text-lg">RecruiteR</span>
+          </a>
         </div>
-        
-        <!-- Mobile Menu -->
-        <div id="mobileMenu" class="hidden md:hidden border-t border-stone-200 bg-white">
-            <div class="px-4 py-2 space-y-1">
-                <a class="block px-3 py-2 text-sm font-medium text-stone-600 hover:text-stone-900 hover:bg-stone-50 rounded-md transition-colors" href="#">Positions</a>
-                <a class="block px-3 py-2 text-sm font-medium text-stone-600 hover:text-stone-900 hover:bg-stone-50 rounded-md transition-colors" href="#">Company</a>
-                <a class="block px-3 py-2 text-sm font-medium text-stone-600 hover:text-stone-900 hover:bg-stone-50 rounded-md transition-colors" href="#">Resources</a>
-            </div>
+        <div class="flex items-center space-x-4">
+          <nav
+            class="hidden md:flex items-center space-x-6 text-sm font-medium"
+          >
+            <a
+              class="transition-colors hover:text-stone-900 text-stone-600"
+              href="#"
+              >Positions</a
+            >
+            <a
+              class="transition-colors hover:text-stone-900 text-stone-600"
+              href="#"
+              >Company</a
+            >
+            <a
+              class="transition-colors hover:text-stone-900 text-stone-600"
+              href="#"
+              >Resources</a
+            >
+          </nav>
+          <button
+            id="applyNowBtn"
+            class="hidden md:inline-flex items-center justify-center rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-stone-950 disabled:pointer-events-none disabled:opacity-50 bg-black text-white shadow hover:bg-black/90 h-9 px-4 py-2"
+          >
+            Apply now
+          </button>
+          <button
+            id="mobileMenuBtn"
+            class="md:hidden inline-flex items-center justify-center rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-stone-950 disabled:pointer-events-none disabled:opacity-50 border border-stone-200 bg-white shadow-sm hover:bg-stone-50 hover:text-stone-900 h-9 w-9"
+          >
+            <svg
+              class="h-4 w-4"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M4 6h16M4 12h16M4 18h16"
+              ></path>
+            </svg>
+          </button>
         </div>
+      </div>
+
+      <!-- Mobile Menu -->
+      <div
+        id="mobileMenu"
+        class="hidden md:hidden border-t border-stone-200 bg-white"
+      >
+        <div class="px-4 py-3 space-y-1">
+          <a
+            class="block px-3 py-2 text-sm font-medium text-stone-600 hover:text-stone-900 hover:bg-stone-50 rounded-md transition-colors"
+            href="#"
+            >Positions</a
+          >
+          <a
+            class="block px-3 py-2 text-sm font-medium text-stone-600 hover:text-stone-900 hover:bg-stone-50 rounded-md transition-colors"
+            href="#"
+            >Company</a
+          >
+          <a
+            class="block px-3 py-2 text-sm font-medium text-stone-600 hover:text-stone-900 hover:bg-stone-50 rounded-md transition-colors"
+            href="#"
+            >Resources</a
+          >
+          <div class="pt-2 border-t border-stone-200 mt-2">
+            <button
+              id="mobileApplyBtn"
+              class="w-full inline-flex items-center justify-center rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-stone-950 disabled:pointer-events-none disabled:opacity-50 bg-black text-white shadow hover:bg-black/90 h-9 px-4 py-2"
+            >
+              Apply now
+            </button>
+          </div>
+        </div>
+      </div>
     </header>
 
     <!-- Hero Section -->
-    <main class="flex-1 ">
-        <section class="relative">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-16 md:pt-24 md:pb-24">
-                <div class="flex flex-col items-center text-center space-y-4">
-                    <div class="inline-flex items-center rounded-full border border-stone-200 bg-stone-50 px-3 py-1 text-xs font-medium text-stone-600">
-                        🎯 Now available: Remote positions and flexible hours
-                        <svg class="ml-2 h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M7 17L17 7"></path>
-                            <path d="M7 7h10v10"></path>
-                        </svg>
-                    </div>
-                    
-                    <div class="max-w-[980px] space-y-3">
-                        <h1 class="text-2xl font-bold leading-tight tracking-tighter sm:text-3xl md:text-5xl lg:text-6xl lg:leading-[1.1]">
-                            Launch your tech career with 
-                            <span class="bg-gradient-to-r from-stone-900 to-stone-600 bg-clip-text text-transparent">
-                                confidence
-                            </span>
-                        </h1>
-                        <p class="max-w-[750px] mx-auto text-base text-stone-600 sm:text-lg md:text-xl">
-                            Transform your passion for technology into a rewarding career. Join thousands of students who found their perfect job through our platform.
-                        </p>
-                    </div>
-                    
-                    <div class="flex gap-2 min-[400px]:flex-row">
-                        <button id="getStartedBtn" class="inline-flex items-center justify-center rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-stone-950 disabled:pointer-events-none disabled:opacity-50 bg-black text-white shadow hover:bg-black/90 h-10 px-4 py-2">
-                            Get Started
-                            <svg class="ml-2 h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M5 12h14"></path>
-                                <path d="M12 5l7 7-7 7"></path>
-                            </svg>
-                        </button>
-                        <button class="inline-flex items-center justify-center rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-stone-950 disabled:pointer-events-none disabled:opacity-50 border border-stone-200 bg-white shadow-sm hover:bg-stone-50 hover:text-stone-900 h-10 px-4 py-2">
-                            View Positions
-                        </button>
-                    </div>
-                </div>
+    <main class="flex-1">
+      <section class="relative">
+        <div
+          class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-16 md:pt-24 md:pb-24"
+        >
+          <div class="flex flex-col items-center text-center space-y-4">
+            <div
+              class="inline-flex items-center rounded-full border border-stone-200 bg-stone-50 px-3 py-1 text-xs font-medium text-stone-600"
+            >
+              🎯 Now available: Remote positions and flexible hours
+              <svg
+                class="ml-2 h-3 w-3"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M7 17L17 7"></path>
+                <path d="M7 7h10v10"></path>
+              </svg>
             </div>
-        </section>
 
-        <!-- Features Section -->
-        <section class="border-t bg-stone-50/50">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24">
-                <div class="mx-auto flex max-w-[58rem] flex-col items-center space-y-4 text-center">
-                    <h2 class="font-bold text-3xl leading-[1.1] sm:text-3xl md:text-6xl">
-                        Why students trust us
-                    </h2>
-                    <p class="max-w-[85%] leading-normal text-stone-600 sm:text-lg sm:leading-7">
-                        We understand that taking the first step into your tech career can feel overwhelming. That's why we've created a platform specifically designed to support students like you.
-                    </p>
-                </div>
-                
-                <div class="mx-auto grid justify-center gap-4 sm:grid-cols-2 md:max-w-[64rem] md:grid-cols-3 mt-16">
-                    <div class="relative overflow-hidden rounded-lg border border-stone-200 bg-white p-2">
-                        <div class="flex h-[180px] flex-col justify-between rounded-md p-6">
-                            <svg class="h-12 w-12 fill-current" viewBox="0 0 24 24">
-                                <path d="M9 12l2 2 4-4M21 12c0 4.97-4.03 9-9 9s-9-4.03-9-9 4.03-9 9-9 9 4.03 9 9z" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-                            </svg>
-                            <div class="space-y-2">
-                                <h3 class="font-bold">94% Success Rate</h3>
-                                <p class="text-sm text-stone-600">
-                                    Nearly every student finds their ideal position within 3 months.
-                                </p>
-                            </div>
-                        </div>
-                    </div>
-                    
-                    <div class="relative overflow-hidden rounded-lg border border-stone-200 bg-white p-2">
-                        <div class="flex h-[180px] flex-col justify-between rounded-md p-6">
-                            <svg class="h-12 w-12 fill-current" viewBox="0 0 24 24">
-                                <path d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-                            </svg>
-                            <div class="space-y-2">
-                                <h3 class="font-bold">500+ Companies</h3>
-                                <p class="text-sm text-stone-600">
-                                    From Google and Microsoft to innovative startups.
-                                </p>
-                            </div>
-                        </div>
-                    </div>
-                    
-                    <div class="relative overflow-hidden rounded-lg border border-stone-200 bg-white p-2">
-                        <div class="flex h-[180px] flex-col justify-between rounded-md p-6">
-                            <svg class="h-12 w-12 fill-current" viewBox="0 0 24 24">
-                                <path d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-                            </svg>
-                            <div class="space-y-2">
-                                <h3 class="font-bold">24/7 Support</h3>
-                                <p class="text-sm text-stone-600">
-                                    Personal career advisors guide you every step of the way.
-                                </p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+            <div class="max-w-[980px] space-y-3">
+              <h1
+                class="text-2xl font-bold leading-tight tracking-tighter sm:text-3xl md:text-5xl lg:text-6xl lg:leading-[1.1]"
+              >
+                Launch your tech career with
+                <span
+                  class="bg-gradient-to-r from-stone-900 to-stone-600 bg-clip-text text-transparent"
+                >
+                  confidence
+                </span>
+              </h1>
+              <p
+                class="max-w-[750px] mx-auto text-base text-stone-600 sm:text-lg md:text-xl"
+              >
+                Transform your passion for technology into a rewarding career.
+                Join thousands of students who found their perfect job through
+                our platform.
+              </p>
             </div>
-        </section>
 
-        <!-- Motivational Section -->
-        <section class="border-t">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24">
-                <div class="relative overflow-hidden rounded-lg border border-stone-200 bg-stone-900 p-2">
-                    <div class="rounded-md p-8 md:p-12 text-center">
-                        <h3 class="text-2xl font-bold text-white mb-4">
-                            Your dream job is closer than you think
-                        </h3>
-                        <p class="text-stone-300 max-w-2xl mx-auto mb-8 leading-relaxed">
-                            Every expert was once a beginner. What separates those who achieve their dreams isn't talent or luck—it's taking that first brave step forward.
-                        </p>
-                        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-2xl mx-auto">
-                            <div class="space-y-1">
-                                <div class="text-2xl font-bold text-white">3 Days</div>
-                                <p class="text-xs text-stone-400">Average response time</p>
-                            </div>
-                            <div class="space-y-1">
-                                <div class="text-2xl font-bold text-white">$75K+</div>
-                                <p class="text-xs text-stone-400">Starting salary</p>
-                            </div>
-                            <div class="space-y-1">
-                                <div class="text-2xl font-bold text-white">100%</div>
-                                <p class="text-xs text-stone-400">Free to use</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+            <div
+              class="flex flex-col gap-2 min-[400px]:flex-row min-[400px]:justify-center"
+            >
+              <button
+                id="getStartedBtn"
+                class="inline-flex items-center justify-center rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-stone-950 disabled:pointer-events-none disabled:opacity-50 bg-black text-white shadow hover:bg-black/90 h-10 px-4 py-2"
+              >
+                Get Started
+                <svg
+                  class="ml-2 h-4 w-4"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M5 12h14"></path>
+                  <path d="M12 5l7 7-7 7"></path>
+                </svg>
+              </button>
+              <button
+                class="inline-flex items-center justify-center rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-stone-950 disabled:pointer-events-none disabled:opacity-50 border border-stone-200 bg-white shadow-sm hover:bg-stone-50 hover:text-stone-900 h-10 px-4 py-2"
+              >
+                View Positions
+              </button>
             </div>
-        </section>
+          </div>
+        </div>
+      </section>
 
-        <!-- Testimonials -->
-        <section class="bg-stone-50/50">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24">
-                <div class="mx-auto flex max-w-[58rem] flex-col items-center space-y-4 text-center">
-                    <h2 class="font-bold text-3xl leading-[1.1] sm:text-3xl md:text-6xl">
-                        Student success stories
-                    </h2>
-                    <p class="max-w-[85%] leading-normal text-stone-600 sm:text-lg sm:leading-7">
-                        Don't just take our word for it. Here are some amazing students who transformed their careers.
-                    </p>
-                </div>
-                
-                <div class="mx-auto grid justify-center gap-4 sm:grid-cols-2 md:max-w-[64rem] md:grid-cols-3 mt-16">
-                    <div class="relative overflow-hidden rounded-lg border border-stone-200 bg-white p-2">
-                        <div class="flex h-[200px] flex-col justify-between rounded-md p-6">
-                            <div class="space-y-3">
-                                <div class="flex items-center space-x-3">
-                                    <div class="h-10 w-10 rounded-full bg-stone-100 flex items-center justify-center">
-                                        <span class="font-bold text-sm">SA</span>
-                                    </div>
-                                    <div>
-                                        <div class="font-semibold text-sm">Sarah A.</div>
-                                        <div class="text-xs text-stone-500">Frontend Developer</div>
-                                    </div>
-                                </div>
-                                <p class="text-sm text-stone-600">
-                                    "This platform gave me confidence to showcase my projects and land my dream job in 2 weeks!"
-                                </p>
-                            </div>
-                            <div class="text-xs text-stone-500">Spotify</div>
-                        </div>
-                    </div>
-                    
-                    <div class="relative overflow-hidden rounded-lg border border-stone-200 bg-white p-2">
-                        <div class="flex h-[200px] flex-col justify-between rounded-md p-6">
-                            <div class="space-y-3">
-                                <div class="flex items-center space-x-3">
-                                    <div class="h-10 w-10 rounded-full bg-stone-100 flex items-center justify-center">
-                                        <span class="font-bold text-sm">MR</span>
-                                    </div>
-                                    <div>
-                                        <div class="font-semibold text-sm">Marcus R.</div>
-                                        <div class="text-xs text-stone-500">Full Stack Developer</div>
-                                    </div>
-                                </div>
-                                <p class="text-sm text-stone-600">
-                                    "Being self-taught, I didn't think companies would take me seriously. The support here changed everything."
-                                </p>
-                            </div>
-                            <div class="text-xs text-stone-500">Stripe</div>
-                        </div>
-                    </div>
-                    
-                    <div class="relative overflow-hidden rounded-lg border border-stone-200 bg-white p-2">
-                        <div class="flex h-[200px] flex-col justify-between rounded-md p-6">
-                            <div class="space-y-3">
-                                <div class="flex items-center space-x-3">
-                                    <div class="h-10 w-10 rounded-full bg-stone-100 flex items-center justify-center">
-                                        <span class="font-bold text-sm">AL</span>
-                                    </div>
-                                    <div>
-                                        <div class="font-semibold text-sm">Aisha L.</div>
-                                        <div class="text-xs text-stone-500">Backend Engineer</div>
-                                    </div>
-                                </div>
-                                <p class="text-sm text-stone-600">
-                                    "The interview preparation was incredible. I felt completely ready for technical interviews."
-                                </p>
-                            </div>
-                            <div class="text-xs text-stone-500">Airbnb</div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
+      <!-- Features Section -->
+      <section class="border-t bg-stone-50/50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24">
+          <div
+            class="mx-auto flex max-w-[58rem] flex-col items-center space-y-4 text-center"
+          >
+            <h2
+              class="font-bold text-3xl leading-[1.1] sm:text-3xl md:text-6xl"
+            >
+              Why students trust us
+            </h2>
+            <p
+              class="max-w-[85%] leading-normal text-stone-600 sm:text-lg sm:leading-7"
+            >
+              We understand that taking the first step into your tech career can
+              feel overwhelming. That's why we've created a platform
+              specifically designed to support students like you.
+            </p>
+          </div>
 
-        <!-- CTA Section -->
-        <section class="border-t">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24">
-                <div class="mx-auto flex max-w-[58rem] flex-col items-center space-y-4 text-center">
-                    <h2 class="font-bold text-3xl leading-[1.1] sm:text-3xl md:text-6xl">
-                        Ready to start your journey?
-                    </h2>
-                    <p class="max-w-[85%] leading-normal text-stone-600 sm:text-lg sm:leading-7">
-                        Don't let your skills go unnoticed. Take the leap - your future self will thank you!
-                    </p>
-                    <div class="flex flex-col gap-2 min-[400px]:flex-row">
-                        <button id="applyNowBtn2" class="inline-flex items-center justify-center rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-stone-950 disabled:pointer-events-none disabled:opacity-50 bg-black text-white shadow hover:bg-black/90 h-10 px-4 py-2">
-                            Apply now
-                            <svg class="ml-2 h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M5 12h14"></path>
-                                <path d="M12 5l7 7-7 7"></path>
-                            </svg>
-                        </button>
-                    </div>
+          <div
+            class="mx-auto grid justify-center gap-4 sm:grid-cols-2 md:max-w-[64rem] md:grid-cols-3 mt-16"
+          >
+            <div
+              class="relative overflow-hidden rounded-lg border border-stone-200 bg-white p-2"
+            >
+              <div
+                class="flex h-[180px] flex-col justify-between rounded-md p-6"
+              >
+                <svg class="h-12 w-12 fill-current" viewBox="0 0 24 24">
+                  <path
+                    d="M9 12l2 2 4-4M21 12c0 4.97-4.03 9-9 9s-9-4.03-9-9 4.03-9 9-9 9 4.03 9 9z"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    fill="none"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+                <div class="space-y-2">
+                  <h3 class="font-bold">94% Success Rate</h3>
+                  <p class="text-sm text-stone-600">
+                    Nearly every student finds their ideal position within 3
+                    months.
+                  </p>
                 </div>
+              </div>
             </div>
-        </section>
+
+            <div
+              class="relative overflow-hidden rounded-lg border border-stone-200 bg-white p-2"
+            >
+              <div
+                class="flex h-[180px] flex-col justify-between rounded-md p-6"
+              >
+                <svg class="h-12 w-12 fill-current" viewBox="0 0 24 24">
+                  <path
+                    d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    fill="none"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+                <div class="space-y-2">
+                  <h3 class="font-bold">500+ Companies</h3>
+                  <p class="text-sm text-stone-600">
+                    From Google and Microsoft to innovative startups.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div
+              class="relative overflow-hidden rounded-lg border border-stone-200 bg-white p-2"
+            >
+              <div
+                class="flex h-[180px] flex-col justify-between rounded-md p-6"
+              >
+                <svg class="h-12 w-12 fill-current" viewBox="0 0 24 24">
+                  <path
+                    d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    fill="none"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+                <div class="space-y-2">
+                  <h3 class="font-bold">24/7 Support</h3>
+                  <p class="text-sm text-stone-600">
+                    Personal career advisors guide you every step of the way.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Motivational Section -->
+      <section class="border-t">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24">
+          <div
+            class="relative overflow-hidden rounded-lg border border-stone-200 bg-stone-900 p-2"
+          >
+            <div class="rounded-md p-8 md:p-12 text-center">
+              <h3 class="text-2xl font-bold text-white mb-4">
+                Your dream job is closer than you think
+              </h3>
+              <p class="text-stone-300 max-w-2xl mx-auto mb-8 leading-relaxed">
+                Every expert was once a beginner. What separates those who
+                achieve their dreams isn't talent or luck—it's taking that first
+                brave step forward.
+              </p>
+              <div
+                class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-2xl mx-auto"
+              >
+                <div class="space-y-1">
+                  <div class="text-2xl font-bold text-white">3 Days</div>
+                  <p class="text-xs text-stone-400">Average response time</p>
+                </div>
+                <div class="space-y-1">
+                  <div class="text-2xl font-bold text-white">$75K+</div>
+                  <p class="text-xs text-stone-400">Starting salary</p>
+                </div>
+                <div class="space-y-1">
+                  <div class="text-2xl font-bold text-white">100%</div>
+                  <p class="text-xs text-stone-400">Free to use</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Testimonials -->
+      <section class="bg-stone-50/50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24">
+          <div
+            class="mx-auto flex max-w-[58rem] flex-col items-center space-y-4 text-center"
+          >
+            <h2
+              class="font-bold text-3xl leading-[1.1] sm:text-3xl md:text-6xl"
+            >
+              Student success stories
+            </h2>
+            <p
+              class="max-w-[85%] leading-normal text-stone-600 sm:text-lg sm:leading-7"
+            >
+              Don't just take our word for it. Here are some amazing students
+              who transformed their careers.
+            </p>
+          </div>
+
+          <div
+            class="mx-auto grid justify-center gap-4 sm:grid-cols-2 md:max-w-[64rem] md:grid-cols-3 mt-16"
+          >
+            <div
+              class="relative overflow-hidden rounded-lg border border-stone-200 bg-white p-2"
+            >
+              <div
+                class="flex h-[200px] flex-col justify-between rounded-md p-6"
+              >
+                <div class="space-y-3">
+                  <div class="flex items-center space-x-3">
+                    <div
+                      class="h-10 w-10 rounded-full bg-stone-100 flex items-center justify-center"
+                    >
+                      <span class="font-bold text-sm">SA</span>
+                    </div>
+                    <div>
+                      <div class="font-semibold text-sm">Sarah A.</div>
+                      <div class="text-xs text-stone-500">
+                        Frontend Developer
+                      </div>
+                    </div>
+                  </div>
+                  <p class="text-sm text-stone-600">
+                    "This platform gave me confidence to showcase my projects
+                    and land my dream job in 2 weeks!"
+                  </p>
+                </div>
+                <div class="text-xs text-stone-500">Spotify</div>
+              </div>
+            </div>
+
+            <div
+              class="relative overflow-hidden rounded-lg border border-stone-200 bg-white p-2"
+            >
+              <div
+                class="flex h-[200px] flex-col justify-between rounded-md p-6"
+              >
+                <div class="space-y-3">
+                  <div class="flex items-center space-x-3">
+                    <div
+                      class="h-10 w-10 rounded-full bg-stone-100 flex items-center justify-center"
+                    >
+                      <span class="font-bold text-sm">MR</span>
+                    </div>
+                    <div>
+                      <div class="font-semibold text-sm">Marcus R.</div>
+                      <div class="text-xs text-stone-500">
+                        Full Stack Developer
+                      </div>
+                    </div>
+                  </div>
+                  <p class="text-sm text-stone-600">
+                    "Being self-taught, I didn't think companies would take me
+                    seriously. The support here changed everything."
+                  </p>
+                </div>
+                <div class="text-xs text-stone-500">Stripe</div>
+              </div>
+            </div>
+
+            <div
+              class="relative overflow-hidden rounded-lg border border-stone-200 bg-white p-2"
+            >
+              <div
+                class="flex h-[200px] flex-col justify-between rounded-md p-6"
+              >
+                <div class="space-y-3">
+                  <div class="flex items-center space-x-3">
+                    <div
+                      class="h-10 w-10 rounded-full bg-stone-100 flex items-center justify-center"
+                    >
+                      <span class="font-bold text-sm">AL</span>
+                    </div>
+                    <div>
+                      <div class="font-semibold text-sm">Aisha L.</div>
+                      <div class="text-xs text-stone-500">Backend Engineer</div>
+                    </div>
+                  </div>
+                  <p class="text-sm text-stone-600">
+                    "The interview preparation was incredible. I felt completely
+                    ready for technical interviews."
+                  </p>
+                </div>
+                <div class="text-xs text-stone-500">Airbnb</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CTA Section -->
+      <section class="border-t">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24">
+          <div
+            class="mx-auto flex max-w-[58rem] flex-col items-center space-y-4 text-center"
+          >
+            <h2
+              class="font-bold text-3xl leading-[1.1] sm:text-3xl md:text-6xl"
+            >
+              Ready to start your journey?
+            </h2>
+            <p
+              class="max-w-[85%] leading-normal text-stone-600 sm:text-lg sm:leading-7"
+            >
+              Don't let your skills go unnoticed. Take the leap - your future
+              self will thank you!
+            </p>
+            <div class="flex flex-col gap-2 min-[400px]:flex-row">
+              <button
+                id="applyNowBtn2"
+                class="inline-flex items-center justify-center rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-stone-950 disabled:pointer-events-none disabled:opacity-50 bg-black text-white shadow hover:bg-black/90 h-10 px-4 py-2"
+              >
+                Apply now
+                <svg
+                  class="ml-2 h-4 w-4"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M5 12h14"></path>
+                  <path d="M12 5l7 7-7 7"></path>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
     </main>
 
     <!-- Footer -->
     <footer class="border-t bg-stone-50/50">
-        <div class="max-w-7xl mx-auto flex flex-col items-center justify-center gap-4 py-10 md:h-24 md:flex-row md:py-0 px-4 sm:px-6 lg:px-8">
-            <div class="flex flex-col items-center gap-4 px-8 md:flex-row md:gap-2 md:px-0">
-                <div class="h-6 w-6 bg-black rounded-sm"></div>
-                <p class="text-center text-sm leading-loose text-stone-600 md:text-left">
-                    Built by students, for students. &copy; 2025 RecruiteR.
-                </p>
-            </div>
+      <div
+        class="max-w-7xl mx-auto flex flex-col items-center justify-center gap-4 py-10 md:h-24 md:flex-row md:py-0 px-4 sm:px-6 lg:px-8"
+      >
+        <div
+          class="flex flex-col items-center gap-4 px-8 md:flex-row md:gap-2 md:px-0"
+        >
+          <div class="h-6 w-6 bg-black rounded-sm"></div>
+          <p
+            class="text-center text-sm leading-loose text-stone-600 md:text-left"
+          >
+            Built by students, for students. &copy; 2025 RecruiteR.
+          </p>
         </div>
+      </div>
     </footer>
 
     <script>
-        // Mobile menu functionality
-        document.addEventListener('DOMContentLoaded', function() {
-            const mobileMenuBtn = document.getElementById('mobileMenuBtn');
-            const mobileMenu = document.getElementById('mobileMenu');
-            const applyNowBtn = document.getElementById('applyNowBtn');
-            const getStartedBtn = document.getElementById('getStartedBtn');
-            const applyNowBtn2 = document.getElementById('applyNowBtn2');
+      // Mobile menu functionality
+      document.addEventListener("DOMContentLoaded", function () {
+        const mobileMenuBtn = document.getElementById("mobileMenuBtn");
+        const mobileMenu = document.getElementById("mobileMenu");
+        const applyNowBtn = document.getElementById("applyNowBtn");
+        const getStartedBtn = document.getElementById("getStartedBtn");
+        const applyNowBtn2 = document.getElementById("applyNowBtn2");
+        const mobileApplyBtn = document.getElementById("mobileApplyBtn");
 
-            // Mobile menu toggle
-            if (mobileMenuBtn && mobileMenu) {
-                mobileMenuBtn.addEventListener('click', function() {
-                    mobileMenu.classList.toggle('hidden');
-                    
-                    // Update hamburger icon
-                    const svg = mobileMenuBtn.querySelector('svg');
-                    const path = svg.querySelector('path');
-                    
-                    if (mobileMenu.classList.contains('hidden')) {
-                        path.setAttribute('d', 'M4 6h16M4 12h16M4 18h16');
-                    } else {
-                        path.setAttribute('d', 'M6 18L18 6M6 6l12 12');
-                    }
-                });
+        // Mobile menu toggle
+        if (mobileMenuBtn && mobileMenu) {
+          mobileMenuBtn.addEventListener("click", function () {
+            mobileMenu.classList.toggle("hidden");
 
-                // Close mobile menu when clicking outside
-                document.addEventListener('click', function(event) {
-                    if (!mobileMenuBtn.contains(event.target) && !mobileMenu.contains(event.target)) {
-                        mobileMenu.classList.add('hidden');
-                        const svg = mobileMenuBtn.querySelector('svg');
-                        const path = svg.querySelector('path');
-                        path.setAttribute('d', 'M4 6h16M4 12h16M4 18h16');
-                    }
-                });
+            // Update hamburger icon
+            const svg = mobileMenuBtn.querySelector("svg");
+            const path = svg.querySelector("path");
+
+            if (mobileMenu.classList.contains("hidden")) {
+              path.setAttribute("d", "M4 6h16M4 12h16M4 18h16");
+            } else {
+              path.setAttribute("d", "M6 18L18 6M6 6l12 12");
             }
+          });
 
-            // Apply button functionality
-            function redirectToApply() {
-                window.location.href = 'apply.html';
+          // Close mobile menu when clicking outside
+          document.addEventListener("click", function (event) {
+            if (
+              !mobileMenuBtn.contains(event.target) &&
+              !mobileMenu.contains(event.target)
+            ) {
+              mobileMenu.classList.add("hidden");
+              const svg = mobileMenuBtn.querySelector("svg");
+              const path = svg.querySelector("path");
+              path.setAttribute("d", "M4 6h16M4 12h16M4 18h16");
             }
+          });
+        }
 
-            if (applyNowBtn) {
-                applyNowBtn.addEventListener('click', redirectToApply);
-            }
+        // Apply button functionality
+        function redirectToApply() {
+          window.location.href = "apply.html";
+        }
 
-            if (getStartedBtn) {
-                getStartedBtn.addEventListener('click', redirectToApply);
-            }
+        if (applyNowBtn) {
+          applyNowBtn.addEventListener("click", redirectToApply);
+        }
 
-            if (applyNowBtn2) {
-                applyNowBtn2.addEventListener('click', redirectToApply);
-            }
-        });
+        if (getStartedBtn) {
+          getStartedBtn.addEventListener("click", redirectToApply);
+        }
+
+        if (applyNowBtn2) {
+          applyNowBtn2.addEventListener("click", redirectToApply);
+        }
+
+        if (mobileApplyBtn) {
+          mobileApplyBtn.addEventListener("click", redirectToApply);
+        }
+      });
     </script>
-</body>
+  </body>
 </html>

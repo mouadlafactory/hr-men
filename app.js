@@ -32,6 +32,6 @@ app.use(express.static(join(__dirname, 'views')));
 
 app.use("/users", usersRoutes);
 
-app.listen(3000, () => {
+app.listen(PORT, () => {
   console.log(`Server is running on port http://localhost:${PORT}`);
 });

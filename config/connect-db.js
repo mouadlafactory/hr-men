@@ -1,18 +1,41 @@
-import mongoose from "mongoose";
+import pkg from 'pg';
 import dotenv from "dotenv";
 
+const { Pool } = pkg;
 dotenv.config();
+
+// PostgreSQL connection pool
+export const pool = new Pool({
+  connectionString: process.env.POSTGRES_URI,
+});
 
 export const connectDB = async () => {
   try {
-    console.log(process.env.MONGODB_URI);
-
-    await mongoose.connect("mongodb+srv://omar:5Fb5LiNDERWKyqZk@cluster1.mursdpq.mongodb.net/?retryWrites=true&w=majority&appName=Cluster1"
-    );
-    console.log("Connected to MongoDB");
+    // Test the connection
+    const client = await pool.connect();
+    console.log("Connected to PostgreSQL database");
+    
+    // Create users table if it doesn't exist
+    await client.query(`
+      CREATE TABLE IF NOT EXISTS users (
+        id SERIAL PRIMARY KEY,
+        first_name VARCHAR(100) NOT NULL,
+        last_name VARCHAR(100) NOT NULL,
+        email VARCHAR(255) UNIQUE NOT NULL,
+        phone VARCHAR(20) NOT NULL,
+        position VARCHAR(100) NOT NULL,
+        experience VARCHAR(50) NOT NULL,
+        current_company VARCHAR(255),
+        motivation TEXT,
+        created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+        updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+      )
+    `);
+    
+    console.log("Users table created or already exists");
+    client.release();
   } catch (error) {
-    console.error("MongoDB connection error:", error);
+    console.error("PostgreSQL connection error:", error);
     process.exit(1);
   }
 };
-

@@ -1,293 +1,653 @@
 <!DOCTYPE html>
 <html lang="en">
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Apply Now - Join Our Team</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
-      .form-section {
-        transition: all 0.2s ease;
-      }
-      .form-section:hover {
-        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
-      }
-      .divider {
-        background: linear-gradient(90deg, transparent, #a8a29e, transparent);
-      }
+        .form-step {
+            display: none !important;
+            opacity: 0;
+            transform: translateX(20px);
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        
+        .form-step.active {
+            display: block !important;
+            opacity: 1;
+            transform: translateX(0);
+        }
+        
+        .step-indicator {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background-color: #f5f5f4;
+            color: #78716c;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 16px;
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            border: 2px solid #e7e5e4;
+            position: relative;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+        
+        .step-indicator.active {
+            background-color: #000000;
+            color: white;
+            border-color: #000000;
+            transform: scale(1.05);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+        
+        .step-indicator.completed {
+            background-color: #000000;
+            color: white;
+            border-color: #000000;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .step-connector {
+            height: 3px;
+            background-color: #e7e5e4;
+            flex: 1;
+            margin: 0 20px;
+            transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+            border-radius: 2px;
+        }
+
+        .step-connector.completed {
+            background-color: #000000;
+        }
+
+        .modal-backdrop {
+            backdrop-filter: blur(8px);
+            animation: modalBackdropIn 0.3s ease;
+        }
+
+        .modal-content {
+            animation: modalContentIn 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        @keyframes modalBackdropIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes modalContentIn {
+            from { 
+                opacity: 0;
+                transform: scale(0.95) translateY(-10px);
+            }
+            to { 
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+
+        .success-icon {
+            animation: successIconIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.2s both;
+        }
+
+        @keyframes successIconIn {
+            0% {
+                opacity: 0;
+                transform: scale(0.5);
+            }
+            50% {
+                transform: scale(1.1);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .form-card {
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            border: 1px solid rgba(231, 229, 228, 0.8);
+        }
+
+        .input-focus:focus {
+            box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.95);
+        }
     </style>
   </head>
   <body class="min-h-screen bg-stone-50 font-sans antialiased">
     <!-- Navigation -->
-    <header
-      class="sticky top-0 z-50 w-full border-b border-stone-200/40 bg-white/80 backdrop-blur supports-[backdrop-filter]:bg-white/60"
-    >
-      <div
-        class="max-w-7xl mx-auto flex h-14 items-center justify-between px-4 sm:px-6 lg:px-8"
-      >
+    <header class="sticky top-0 z-50 w-full border-b border-stone-200/40 bg-white/80 backdrop-blur supports-[backdrop-filter]:bg-white/60">
+        <div class="max-w-7xl mx-auto flex h-14 items-center px-4 sm:px-6 lg:px-8">
         <div class="mr-4 flex">
-          <a class="mr-6 flex items-center space-x-2" href="/">
+                <a class="mr-6 flex items-center space-x-2" href="index.html">
             <div class="h-6 w-6 bg-black rounded-sm"></div>
             <span class="font-bold text-lg">RecruiteR</span>
           </a>
         </div>
-
-        <a
-          href="index.html"
-          class="text-sm font-medium text-stone-600 hover:text-black transition-colors"
-          >← Back to Home</a
-        >
+            <div class="flex flex-1 items-center justify-end">
+                <a href="index.html" class="text-sm font-medium text-stone-600 hover:text-black transition-colors">
+                    ← Back to Home
+                </a>
+            </div>
       </div>
     </header>
 
-    <section class="py-16 md:py-20">
-      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="text-center space-y-4">
-          <div class="inline-flex items-center rounded-full border border-stone-200 bg-white px-4 py-2 text-sm font-medium text-stone-600 shadow-sm">
-            💼 Application Form
-          </div>
-          <h1 class="text-3xl font-bold leading-tight tracking-tighter md:text-5xl lg:text-6xl text-black">
-            Join our team
-          </h1>
-          <p class="text-lg text-stone-600 max-w-2xl mx-auto leading-relaxed">
-            Tell us about yourself and let's build something amazing together. Your journey to an exciting career starts here.
-          </p>
-        </div>
+    <div class="min-h-screen bg-stone-50">
+        <div class="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <!-- Header -->
+            <div class="text-center mb-12">
+                <h1 class="text-3xl font-bold leading-tight tracking-tighter md:text-4xl mb-4">
+                    Join our team
+                </h1>
+                <p class="text-lg text-stone-600 max-w-md mx-auto">
+          Tell us about yourself and let's build something amazing together.
+        </p>
       </div>
-    </section>
-    <section class="pb-16">
-      <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-        <form id="applicationForm" class="space-y-8">
-          <!-- Personal Information Section -->
-          <div class="relative overflow-hidden rounded-lg border border-stone-200 bg-white shadow-sm form-section">
-            <div class="p-8 space-y-6">
-              <div class="space-y-2">
-                <h2 class="text-xl font-semibold text-black">Personal Information</h2>
-                <p class="text-sm text-stone-600">Tell us a bit about yourself to get started.</p>
-              </div>
-              
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div class="space-y-2">
-              <label for="firstName" class="text-sm font-medium text-black"
-                >First Name</label
-              >
-              <input
-                type="text"
-                id="firstName"
-                name="firstName"
-                required
-                class="flex h-10 w-full rounded-md border border-stone-200 bg-white px-3 py-2 text-sm ring-offset-white file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-stone-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-stone-950 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
-                placeholder="John"
-              />
+
+            <!-- Progress Steps -->
+            <div class="flex items-center justify-center mb-12">
+                <div id="step-indicator-1" class="step-indicator active" data-step="1">1</div>
+                <div id="step-connector-1" class="step-connector" data-step="1"></div>
+                <div id="step-indicator-2" class="step-indicator" data-step="2">2</div>
+                <div id="step-connector-2" class="step-connector" data-step="2"></div>
+                <div id="step-indicator-3" class="step-indicator" data-step="3">3</div>
+                <div id="step-connector-3" class="step-connector" data-step="3"></div>
+                <div id="step-indicator-4" class="step-indicator" data-step="4">4</div>
             </div>
+
+            <!-- Application Form -->
+            <div class="relative overflow-hidden rounded-xl bg-white form-card">
+                <div class="p-8">
+                    <form id="applicationForm" class="space-y-8">
+                        <!-- Error Message -->
+                        <div id="errorMessage" class="hidden bg-stone-50 border border-stone-200 text-stone-900 px-4 py-3 rounded-lg text-sm">
+                            <div class="flex items-center">
+                                <svg class="h-4 w-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                </svg>
+                                <span id="errorText">Please fill in all required fields.</span>
+                            </div>
+                        </div>
+
+                        <!-- Step 1: Personal Information -->
+                        <div id="form-step-1" class="form-step active" data-step="1">
+                            <div class="space-y-6">
+                                <div class="space-y-2">
+                                    <h3 class="text-xl font-semibold text-black">Personal Information</h3>
+                                    <p class="text-sm text-stone-600">Tell us a bit about yourself to get started.</p>
+                                </div>
+                                
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div class="space-y-2">
-              <label for="lastName" class="text-sm font-medium text-black"
-                >Last Name</label
-              >
-              <input
-                type="text"
-                id="lastName"
-                name="lastName"
-                required
-                class="flex h-10 w-full rounded-md border border-stone-200 bg-white px-3 py-2 text-sm ring-offset-white file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-stone-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-stone-950 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
-                placeholder="Doe"
-              />
+                                        <label for="firstName" class="text-sm font-medium text-black">First Name</label>
+                                        <input type="text" id="firstName" name="firstName" required 
+                                               class="flex h-11 w-full rounded-lg border border-stone-200 bg-white px-3 py-2 text-sm placeholder:text-stone-500 focus:outline-none focus:border-black input-focus transition-all duration-200 disabled:cursor-not-allowed disabled:opacity-50"
+                                               placeholder="John">
+                                    </div>
+                                    <div class="space-y-2">
+                                        <label for="lastName" class="text-sm font-medium text-black">Last Name</label>
+                                        <input type="text" id="lastName" name="lastName" required 
+                                               class="flex h-11 w-full rounded-lg border border-stone-200 bg-white px-3 py-2 text-sm placeholder:text-stone-500 focus:outline-none focus:border-black input-focus transition-all duration-200 disabled:cursor-not-allowed disabled:opacity-50"
+                                               placeholder="Doe">
             </div>
           </div>
+                                
           <div class="space-y-2">
-            <label for="email" class="text-sm font-medium text-black"
-              >Email Address</label
-            >
-            <input
-              type="email"
-              id="email"
-              name="email"
-              required
-              class="flex h-10 w-full rounded-md border border-stone-200 bg-white px-3 py-2 text-sm ring-offset-white file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-stone-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-stone-950 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
-              placeholder="john@example.com"
-            />
+                                    <label for="email" class="text-sm font-medium text-black">Email Address</label>
+                                    <input type="email" id="email" name="email" required 
+                                           class="flex h-11 w-full rounded-lg border border-stone-200 bg-white px-3 py-2 text-sm placeholder:text-stone-500 focus:outline-none focus:border-black input-focus transition-all duration-200 disabled:cursor-not-allowed disabled:opacity-50"
+                                           placeholder="john@example.com">
           </div>
+                                
           <div class="space-y-2">
-            <label for="phone" class="text-sm font-medium text-black"
-              >Phone Number</label
-            >
-            <input
-              type="tel"
-              id="phone"
-              name="phone"
-              required
-              class="flex h-10 w-full rounded-md border border-stone-200 bg-white px-3 py-2 text-sm ring-offset-white file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-stone-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-stone-950 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
-              placeholder="+1 (555) 123-4567"
-            />
-              </div>
-            </div>
+                                    <label for="phone" class="text-sm font-medium text-black">Phone Number</label>
+                                    <input type="tel" id="phone" name="phone" required 
+                                           class="flex h-11 w-full rounded-lg border border-stone-200 bg-white px-3 py-2 text-sm placeholder:text-stone-500 focus:outline-none focus:border-black input-focus transition-all duration-200 disabled:cursor-not-allowed disabled:opacity-50"
+                                           placeholder="+1 (555) 123-4567">
+                                </div>
           </div>
 
-          <!-- Professional Information Section -->
-          <div class="relative overflow-hidden rounded-lg border border-stone-200 bg-white shadow-sm form-section">
-            <div class="p-8 space-y-6">
-              <div class="space-y-2">
-                <h2 class="text-xl font-semibold text-black">Professional Information</h2>
-                <p class="text-sm text-stone-600">Tell us about your professional experience.</p>
-              </div>
+                            <div class="pt-4">
+                                <button type="button" onclick="nextStep()" 
+                                        class="inline-flex items-center justify-center rounded-lg text-sm font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-black focus:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-black text-white hover:bg-black/90 h-11 px-4 py-2 w-full">
+                                    Continue
+                                    <svg class="ml-2 h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M5 12h14"></path>
+                                        <path d="M12 5l7 7-7 7"></path>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
 
-              <div class="space-y-4">
-                <div class="space-y-2">
-                  <label for="position" class="text-sm font-medium text-black">Position Applied For</label>
-              <select
-                id="position"
-                name="position"
-                required
-                class="flex h-10 w-full items-center justify-between rounded-md border border-stone-200 bg-white px-3 py-2 text-sm ring-offset-white placeholder:text-stone-500 focus:outline-none focus:ring-2 focus:ring-stone-950 focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
-              >
+                        <!-- Step 2: Professional Information -->
+                        <div id="form-step-2" class="form-step" data-step="2">
+                            <div class="space-y-6">
+                                <div class="space-y-2">
+                                    <h3 class="text-xl font-semibold text-black">Professional Information</h3>
+                                    <p class="text-sm text-stone-600">Help us understand your professional background.</p>
+                                </div>
+                                
+                                <div class="space-y-2">
+                                    <label for="position" class="text-sm font-medium text-black">Position Applied For</label>
+                                    <select id="position" name="position" required 
+                                            class="flex h-10 w-full items-center justify-between rounded-md border border-stone-200 bg-white px-3 py-2 text-sm ring-offset-white placeholder:text-stone-500 focus:outline-none focus:ring-2 focus:ring-stone-950 focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50">
                 <option value="">Select a position</option>
                 <option value="Frontend Developer">Frontend Developer</option>
                 <option value="Backend Developer">Backend Developer</option>
-                <option value="Full Stack Developer">
-                  Full Stack Developer
-                </option>
+                                        <option value="Full Stack Developer">Full Stack Developer</option>
                 <option value="UI/UX Designer">UI/UX Designer</option>
                 <option value="Product Manager">Product Manager</option>
                 <option value="Data Scientist">Data Scientist</option>
                 <option value="DevOps Engineer">DevOps Engineer</option>
                 <option value="Other">Other</option>
-                  </select>
-                </div>
-                
-                <div class="space-y-2">
-                  <label for="experience" class="text-sm font-medium text-black">Years of Experience</label>
-              <select
-                id="experience"
-                name="experience"
-                required
-                class="flex h-10 w-full items-center justify-between rounded-md border border-stone-200 bg-white px-3 py-2 text-sm ring-offset-white placeholder:text-stone-500 focus:outline-none focus:ring-2 focus:ring-stone-950 focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
-              >
+              </select>
+            </div>
+                                
+                                <div class="space-y-2">
+                                    <label for="experience" class="text-sm font-medium text-black">Years of Experience</label>
+                                    <select id="experience" name="experience" required 
+                                            class="flex h-10 w-full items-center justify-between rounded-md border border-stone-200 bg-white px-3 py-2 text-sm ring-offset-white placeholder:text-stone-500 focus:outline-none focus:ring-2 focus:ring-stone-950 focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50">
                 <option value="">Select experience level</option>
                 <option value="0-1">0-1 years</option>
                 <option value="1-3">1-3 years</option>
                 <option value="3-5">3-5 years</option>
                 <option value="5-10">5-10 years</option>
                 <option value="10+">10+ years</option>
-                  </select>
-                </div>
-                
-                <div class="space-y-2">
-                  <label for="currentCompany" class="text-sm font-medium text-black">
-                    Current Company <span class="text-stone-500">(optional)</span>
-                  </label>
-              <input
-                type="text"
-                id="currentCompany"
-                name="currentCompany"
+              </select>
+            </div>
+                                
+                                <div class="space-y-2">
+                                    <label for="currentCompany" class="text-sm font-medium text-black">Current Company <span class="text-stone-500">(optional)</span></label>
+                                    <input type="text" id="currentCompany" name="currentCompany" 
+                                           class="flex h-10 w-full rounded-md border border-stone-200 bg-white px-3 py-2 text-sm ring-offset-white file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-stone-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-stone-950 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
+                                           placeholder="Your current company">
+                                </div>
+                            </div>
+                            
+                            <div class="pt-4 flex gap-3">
+                                <button type="button" onclick="prevStep()" 
+                                        class="inline-flex items-center justify-center rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-stone-950 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 border border-stone-200 bg-white shadow-sm hover:bg-stone-50 hover:text-stone-900 h-10 px-4 py-2 flex-1">
+                                    <svg class="mr-2 h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M19 12H5"></path>
+                                        <path d="M12 19l-7-7 7-7"></path>
+                                    </svg>
+                                    Back
+                                </button>
+                                <button type="button" onclick="nextStep()" 
+                                        class="inline-flex items-center justify-center rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-stone-950 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-black text-white hover:bg-black/90 h-10 px-4 py-2 flex-1">
+                                    Continue
+                                    <svg class="ml-2 h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M5 12h14"></path>
+                                        <path d="M12 5l7 7-7 7"></path>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Step 3: Additional Information -->
+                        <div id="form-step-3" class="form-step" data-step="3">
+                            <div class="space-y-6">
+                                <div class="space-y-2">
+                                    <h3 class="text-xl font-semibold text-black">Additional Information</h3>
+                                    <p class="text-sm text-stone-600">A few more details to complete your profile.</p>
+                                </div>
+                                
+                                <div class="space-y-2">
+                                    <label for="expectedSalary" class="text-sm font-medium text-black">Expected Salary <span class="text-stone-500">(optional)</span></label>
+                                    <input type="text" id="expectedSalary" name="expectedSalary" 
+                                           class="flex h-10 w-full rounded-md border border-stone-200 bg-white px-3 py-2 text-sm ring-offset-white file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-stone-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-stone-950 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
+                                           placeholder="e.g., $80,000 - $100,000">
+                                </div>
+                                
+                                <div class="space-y-2">
+                                    <label for="skills" class="text-sm font-medium text-black">Skills</label>
+                                    <input type="text" id="skills" name="skills" 
                 class="flex h-10 w-full rounded-md border border-stone-200 bg-white px-3 py-2 text-sm ring-offset-white file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-stone-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-stone-950 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
-                placeholder="Your current company (optional)"
-                  />
-                </div>
-              </div>
+                                           placeholder="JavaScript, React, Node.js (comma separated)">
+                                    <p class="text-xs text-stone-500 mt-1">List your key technical skills separated by commas</p>
+                                </div>
+                                
+                                <div class="space-y-2">
+                                    <label for="availability" class="text-sm font-medium text-black">Availability</label>
+                                    <select id="availability" name="availability" required 
+                                            class="flex h-10 w-full items-center justify-between rounded-md border border-stone-200 bg-white px-3 py-2 text-sm ring-offset-white placeholder:text-stone-500 focus:outline-none focus:ring-2 focus:ring-stone-950 focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50">
+                                        <option value="">Select availability</option>
+                                        <option value="immediately">Immediately</option>
+                                        <option value="2-weeks">2 weeks notice</option>
+                                        <option value="1-month">1 month notice</option>
+                                        <option value="2-months">2 months notice</option>
+                                        <option value="negotiable">Negotiable</option>
+                                    </select>
+            </div>
+          </div>
+                            
+                            <div class="pt-4 flex gap-3">
+                                <button type="button" onclick="prevStep()" 
+                                        class="inline-flex items-center justify-center rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-stone-950 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 border border-stone-200 bg-white shadow-sm hover:bg-stone-50 hover:text-stone-900 h-10 px-4 py-2 flex-1">
+                                    <svg class="mr-2 h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M19 12H5"></path>
+                                        <path d="M12 19l-7-7 7-7"></path>
+                                    </svg>
+                                    Back
+                                </button>
+                                <button type="button" onclick="nextStep()" 
+                                        class="inline-flex items-center justify-center rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-stone-950 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-black text-white hover:bg-black/90 h-10 px-4 py-2 flex-1">
+                                    Continue
+                                    <svg class="ml-2 h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M5 12h14"></path>
+                                        <path d="M12 5l7 7-7 7"></path>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Step 4: Final Review -->
+                        <div id="form-step-4" class="form-step" data-step="4">
+                            <div class="space-y-6">
+                                <div class="space-y-2">
+                                    <h3 class="text-xl font-semibold text-black">Why do you want to join us?</h3>
+                                    <p class="text-sm text-stone-600">Share your motivation and what excites you about this opportunity.</p>
+                                </div>
+                                
+                                <div class="space-y-2">
+                                    <label for="motivation" class="text-sm font-medium text-black">Tell us about your motivation</label>
+                                    <textarea id="motivation" name="motivation" rows="5" 
+                class="flex min-h-[120px] w-full rounded-md border border-stone-200 bg-white px-3 py-2 text-sm ring-offset-white placeholder:text-stone-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-stone-950 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
+                                              placeholder="What excites you about this opportunity? What would you bring to our team? Share your passion and goals..."></textarea>
+                                    <p class="text-xs text-stone-500 mt-1">Help us understand what drives you and how you'd contribute to our mission</p>
             </div>
           </div>
 
-          <!-- Motivation Section -->
-          <div class="relative overflow-hidden rounded-lg border border-stone-200 bg-white shadow-sm form-section">
-            <div class="p-8 space-y-6">
-              <div class="space-y-2">
-                <h2 class="text-xl font-semibold text-black">Why do you want to join us?</h2>
-                <p class="text-sm text-stone-600">Share your motivation and what excites you about this opportunity.</p>
-              </div>
-
-              <div class="space-y-2">
-                <label for="motivation" class="text-sm font-medium text-black">Tell us about your motivation</label>
-                <textarea
-                  id="motivation"
-                  name="motivation"
-                  rows="5"
-                  class="flex min-h-[120px] w-full rounded-md border border-stone-200 bg-white px-3 py-2 text-sm ring-offset-white placeholder:text-stone-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-stone-950 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
-                  placeholder="What excites you about this opportunity? What would you bring to our team? Share your passion and goals..."
-                ></textarea>
-                <p class="text-xs text-stone-500 mt-1">Help us understand what drives you and how you'd contribute to our mission</p>
-              </div>
-            </div>
+                            <div class="pt-4 flex gap-3">
+                                <button type="button" onclick="prevStep()" 
+                                        class="inline-flex items-center justify-center rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-stone-950 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 border border-stone-200 bg-white shadow-sm hover:bg-stone-50 hover:text-stone-900 h-10 px-4 py-2 flex-1">
+                                    <svg class="mr-2 h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M19 12H5"></path>
+                                        <path d="M12 19l-7-7 7-7"></path>
+                                    </svg>
+                                    Back
+                                </button>
+                                <button type="submit" id="submitBtn"
+                                        class="inline-flex items-center justify-center rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-stone-950 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-black text-white hover:bg-black/90 h-10 px-4 py-2 flex-1">
+                                    <svg class="mr-2 h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M20 6L9 17l-5-5"></path>
+                                    </svg>
+                                    Submit
+          </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
           </div>
 
-          <!-- Submit Section -->
-          <div class="relative overflow-hidden rounded-lg border border-stone-200 bg-white shadow-sm form-section">
-            <div class="p-8 space-y-6">
-              <div class="space-y-4">
-                <button
-                  type="submit"
-                  class="inline-flex items-center justify-center rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-stone-950 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-black text-white shadow hover:bg-black/90 h-11 px-8 py-2 w-full"
-                >
-                  <svg class="mr-2 h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M20 6L9 17l-5-5"></path>
-                  </svg>
-                  <span id="submitBtnText">Submit Application</span>
-                </button>
-                
-                <div id="successMessage" class="hidden">
-                  <div class="bg-green-50 border border-green-200 rounded-md p-4">
-                    <div class="flex items-center">
-                      <svg class="h-5 w-5 text-green-400 mr-3" viewBox="0 0 20 20" fill="currentColor">
-                        <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
-                      </svg>
-                      <p class="text-sm font-medium text-green-800">
-                        Application submitted successfully! We'll be in touch soon.
-                      </p>
-                    </div>
-                  </div>
-                </div>
-                
-                <div id="errorMessage" class="hidden">
-                  <div class="bg-red-50 border border-red-200 rounded-md p-4">
-                    <div class="flex items-center">
-                      <svg class="h-5 w-5 text-red-400 mr-3" viewBox="0 0 20 20" fill="currentColor">
-                        <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd" />
-                      </svg>
-                      <p class="text-sm font-medium text-red-800">
-                        An error occurred while submitting your application. Please try again.
-                      </p>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
+            <!-- Footer Link -->
+            <div class="text-center pt-8">
+                <p class="text-sm text-stone-600">
+                    Want to explore more opportunities? 
+                    <a href="index.html" class="text-black hover:text-stone-700 font-medium transition-colors">Visit our careers page</a>
+            </p>
           </div>
-        </form>
-        
-        <!-- Footer Link -->
-        <div class="text-center pt-8">
-          <p class="text-sm text-stone-600">
-            Need help with your application? 
-            <a href="mailto:careers@recruiter.com" class="text-black hover:text-stone-700 font-medium transition-colors">Contact our support team</a>
-          </p>
         </div>
-      </div>
-    </section>
-  </body>
+    </div>
+
+    <!-- Success Modal -->
+    <div id="successModal" class="hidden fixed inset-0 z-50 overflow-y-auto">
+        <div class="modal-backdrop flex min-h-full items-center justify-center p-4 text-center bg-black bg-opacity-25">
+            <div class="modal-content relative w-full max-w-md transform overflow-hidden rounded-xl bg-white p-8 text-left align-middle shadow-xl transition-all">
+                <div class="text-center">
+                    <!-- Success Icon -->
+                    <div class="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-stone-100 mb-6 success-icon">
+                        <svg class="h-8 w-8 text-black" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path>
+                        </svg>
+                    </div>
+                    
+                    <!-- Success Message -->
+                    <div class="space-y-4 mb-8">
+                        <h3 class="text-2xl font-bold text-black">Application Submitted!</h3>
+                        <p class="text-stone-600 leading-relaxed">
+                            Thank you for your interest in joining our team. We've received your application and will review it carefully.
+                        </p>
+                    </div>
+                    
+                    <!-- Next Steps -->
+                    <div class="bg-stone-50 rounded-lg p-6 mb-6 text-left">
+                        <h4 class="font-semibold text-black mb-4 text-center">What happens next?</h4>
+                        <div class="space-y-3 text-sm text-stone-600">
+                            <div class="flex items-center">
+                                <div class="w-6 h-6 bg-black text-white rounded-full flex items-center justify-center text-xs font-bold mr-3 flex-shrink-0">1</div>
+                                <span>Application review (1-2 business days)</span>
+                            </div>
+                            <div class="flex items-center">
+                                <div class="w-6 h-6 bg-stone-300 text-stone-600 rounded-full flex items-center justify-center text-xs font-bold mr-3 flex-shrink-0">2</div>
+                                <span>Initial screening call</span>
+                            </div>
+                            <div class="flex items-center">
+                                <div class="w-6 h-6 bg-stone-300 text-stone-600 rounded-full flex items-center justify-center text-xs font-bold mr-3 flex-shrink-0">3</div>
+                                <span>Final interview & decision</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Contact Info -->
+                    <div class="text-sm text-stone-500 mb-6">
+                        Questions? Contact us at 
+                        <a href="mailto:careers@recruiter.com" class="text-black hover:underline font-medium">careers@recruiter.com</a>
+                    </div>
+                    
+                    <!-- Action Buttons -->
+                    <div class="flex gap-3">
+                        <button
+                            onclick="window.location.href='index.html'"
+                            class="flex-1 inline-flex items-center justify-center rounded-lg text-sm font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-black focus:ring-offset-2 bg-black text-white hover:bg-black/90 h-11 px-4 py-2"
+                        >
+                            Back to Home
+                        </button>
+                        <button
+                            onclick="closeSuccessModal()"
+                            class="flex-1 inline-flex items-center justify-center rounded-lg text-sm font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-stone-200 border border-stone-200 bg-white hover:bg-stone-50 h-11 px-4 py-2"
+                        >
+                            Apply Again
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
   <script>
-    document
-      .getElementById("applicationForm")
-      .addEventListener("submit", async function (event) {
+        // Simple form stepper using only getElementById
+        let currentStep = 1;
+        const totalSteps = 4;
+
+        function showStep(step) {
+            // Hide all steps
+            for (let i = 1; i <= totalSteps; i++) {
+                const stepElement = document.getElementById('form-step-' + i);
+                if (stepElement) {
+                    stepElement.classList.remove('active');
+                }
+            }
+            
+            // Show current step
+            const currentStepElement = document.getElementById('form-step-' + step);
+            if (currentStepElement) {
+                currentStepElement.classList.add('active');
+            }
+            
+            // Update step indicators
+            updateStepIndicators(step);
+        }
+
+        function updateStepIndicators(step) {
+            // Update step indicators
+            for (let i = 1; i <= totalSteps; i++) {
+                const indicator = document.getElementById('step-indicator-' + i);
+                if (indicator) {
+                    indicator.classList.remove('active', 'completed');
+                    
+                    if (i < step) {
+                        indicator.classList.add('completed');
+                    } else if (i === step) {
+                        indicator.classList.add('active');
+                    }
+                }
+            }
+
+            // Update step connectors
+            for (let i = 1; i < totalSteps; i++) {
+                const connector = document.getElementById('step-connector-' + i);
+                if (connector) {
+                    connector.classList.remove('completed');
+                    
+                    if (i < step) {
+                        connector.classList.add('completed');
+                    }
+                }
+            }
+        }
+
+        function nextStep() {
+            if (validateCurrentStep()) {
+                if (currentStep < totalSteps) {
+                    currentStep++;
+                    showStep(currentStep);
+                }
+            }
+        }
+
+        function prevStep() {
+            if (currentStep > 1) {
+                currentStep--;
+                showStep(currentStep);
+            }
+        }
+
+        function validateCurrentStep() {
+            let isValid = true;
+            
+            // Define required fields for each step
+            const stepRequiredFields = {
+                1: ['firstName', 'lastName', 'email', 'phone'],
+                2: ['position', 'experience'],
+                3: ['availability'],
+                4: []
+            };
+            
+            const fieldsToValidate = stepRequiredFields[currentStep] || [];
+            
+            fieldsToValidate.forEach(fieldId => {
+                const field = document.getElementById(fieldId);
+                if (field && !field.value.trim()) {
+                    field.style.borderColor = '#ef4444';
+                    isValid = false;
+                } else if (field) {
+                    field.style.borderColor = '#e7e5e4';
+                }
+            });
+            
+            if (!isValid) {
+                showError('Please fill in all required fields.');
+            } else {
+                hideError();
+            }
+            
+            return isValid;
+        }
+
+         function showError(message) {
+             const errorElement = document.getElementById('errorMessage');
+             const errorText = document.getElementById('errorText');
+             if (errorElement && errorText) {
+                 errorText.textContent = message;
+                 errorElement.classList.remove('hidden');
+             }
+         }
+
+         function hideError() {
+             const errorElement = document.getElementById('errorMessage');
+             if (errorElement) {
+                 errorElement.classList.add('hidden');
+             }
+         }
+
+         function showSuccessModal() {
+             document.getElementById('successModal').classList.remove('hidden');
+             document.body.style.overflow = 'hidden';
+         }
+
+         function closeSuccessModal() {
+             document.getElementById('successModal').classList.add('hidden');
+             document.body.style.overflow = 'auto';
+             
+             // Reset form and go back to step 1
+             document.getElementById('applicationForm').reset();
+             currentStep = 1;
+             showStep(currentStep);
+         }
+
+        // Form submission
+        function initializeForm() {
+            const form = document.getElementById('applicationForm');
+            if (form) {
+                form.addEventListener('submit', async function(event) {
         event.preventDefault();
+                    
+                    if (!validateCurrentStep()) {
+                        return;
+                    }
+                    
+                    const submitBtn = document.getElementById('submitBtn');
+                    const originalText = submitBtn.innerHTML;
+                    
+                    submitBtn.disabled = true;
+                    submitBtn.innerHTML = 'Submitting...';
+                    
+                    try {
         const formData = new FormData(event.target);
         const applicationData = Object.fromEntries(formData.entries());
-        const submitBtnText = document.getElementById("submitBtnText");
-        submitBtnText.textContent = "Submitting...";
-        const response = await fetch("/users", {
-          method: "POST",
+                        
+                        const response = await fetch('/users', {
+                            method: 'POST',
           headers: {
-            "Content-Type": "application/json",
+                                'Content-Type': 'application/json',
           },
-          body: JSON.stringify(applicationData),
+                            body: JSON.stringify(applicationData)
         });
-        const result = await response.json();
-        if (result.success) {
-          document.getElementById("successMessage").classList.remove("hidden");
-          document.getElementById("applicationForm").reset();
-          submitBtnText.textContent = "Submit Application";
-        } else {
-          document.getElementById("errorMessage").classList.remove("hidden");
-          submitBtnText.textContent = "Submit Application";
+                        
+                         const result = await response.json();
+                         
+                         if (result.success) {
+                             showSuccessModal();
+                         } else {
+                             showError(result.message || 'An error occurred while submitting your application.');
+                         }
+                    } catch (error) {
+                        console.error('Error submitting application:', error);
+                        showError('Network error. Please check your connection and try again.');
+                    } finally {
+                        submitBtn.disabled = false;
+                        submitBtn.innerHTML = originalText;
+                    }
+                });
+            }
         }
-      });
+
+         // Initialize
+         document.addEventListener('DOMContentLoaded', function() {
+             showStep(currentStep);
+             initializeForm();
+             
+             // Close modal when clicking outside
+             document.getElementById('successModal').addEventListener('click', function(e) {
+                 if (e.target === this) {
+                     closeSuccessModal();
+                 }
+             });
+         });
   </script>
+</body>
 </html>
