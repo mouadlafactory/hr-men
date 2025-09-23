@@ -22,13 +22,16 @@ app.use(bodyParser.json());
 app.use(bodyParser.urlencoded({ extended: true }));
 
 connectDB();
-app.use(express.static(join(__dirname, 'views')));
+
+// Serve static files
 app.use(express.static(join(__dirname, 'public')));
+
 // Serve static HTML files
+app.use(express.static(join(__dirname, 'views')));
 
 
 app.use("/users", usersRoutes);
 
-app.listen(PORT, () => {
+app.listen(3000, () => {
   console.log(`Server is running on port http://localhost:${PORT}`);
 });
