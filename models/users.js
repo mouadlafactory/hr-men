@@ -21,10 +21,11 @@ const userSchema = new mongoose.Schema({
     },
     phone: {
         type: String,
+        required: true,
         trim: true
     },
     
-    /* Professional Information
+    // Professional Information
     position: {
         type: String,
         required: true,
@@ -55,7 +56,6 @@ const userSchema = new mongoose.Schema({
     },
     availability: {
         type: String,
-        required: true,
         enum: ['immediately', '2-weeks', '1-month', '2-months', 'negotiable']
     },
     
@@ -64,7 +64,7 @@ const userSchema = new mongoose.Schema({
         type: String,
         enum: ['pending', 'reviewing', 'interview', 'accepted', 'rejected'],
         default: 'pending'
-    }*/
+    }
 }, {
     timestamps: true
 });
