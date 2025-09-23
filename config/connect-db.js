@@ -7,7 +7,7 @@ export const connectDB = async () => {
   try {
     console.log(process.env.MONGODB_URI);
 
-    await mongoose.connect(process.env.MONGODB_URI, 
+    await mongoose.connect("mongodb+srv://omar:5Fb5LiNDERWKyqZk@cluster1.mursdpq.mongodb.net/?retryWrites=true&w=majority&appName=Cluster1", 
       {
         useNewUrlParser: true,
         useUnifiedTopology: true,
